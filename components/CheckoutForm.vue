@@ -135,7 +135,6 @@ const handleSubmit = () => {
               v-model="formData.phoneNumber"
               type="tel" 
               @input="formatPhoneNumber"
-              placeholder="5535550055"
               maxlength="10"
               required
             />
