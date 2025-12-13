@@ -96,17 +96,18 @@ import personalCareImg4 from '@/assets/FeaturedCategories-card-4-photo.jpg'
   left: 50%;
   transform: translate(-50%, -50%);
 
-  background: rgba(255,255,255,0.95);
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(6px);
 
-  width: 65%;            
-  max-width: 300px;     
-  min-width: 200px;     
+  width: 65%;
+  max-width: 300px;
+  min-width: 200px;
 
-  padding: clamp(18px, 4vw, 32px);  
+  padding: clamp(18px, 4vw, 32px);
   border-radius: 6px;
   text-align: center;
 
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
 }
 
 .category-content h3 {
