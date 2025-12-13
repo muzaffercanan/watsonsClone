@@ -13,3 +13,12 @@
     <Footer />
   </div>
 </template>
+
+<script setup>
+useHead({
+  title: 'Watsons Clone - E-commerce',
+  meta: [
+    { name: 'description', content: 'Discover amazing products at Watsons Clone' }
+  ]
+})
+</script>
