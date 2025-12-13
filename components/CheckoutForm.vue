@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
+import dolar from '@/assets/dolar.png'
 
 const formData = ref({
   firstName: '',
@@ -187,7 +188,10 @@ const handleSubmit = () => {
 
     <!-- Payment Details Section -->
     <section class="payment-section">
-      <h3 class="payment-title">Payment details</h3>
+      <h3 class="payment-title">
+        <img class="payment-icon" :src="dolar" alt="dolar" />
+        Payment details
+      </h3>
       
       <div class="payment-layout">
         <!-- Left: Form Fields -->
@@ -398,6 +402,18 @@ const handleSubmit = () => {
   color: #333;
   font-weight: 600;
   margin-bottom: 25px;
+}
+
+.payment-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.payment-title .payment-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
 }
 
 .payment-layout {
