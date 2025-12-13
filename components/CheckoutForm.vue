@@ -526,15 +526,15 @@ const handleSubmit = () => {
   position: absolute;
   width: 100%;
   height: 180px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #ff9ac4 0%, #e10098 100%);
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
   color: white;
 }
 
 .card-back {
-  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  background: linear-gradient(135deg, #e10098 0%, #ff9ac4 100%);
   transform: translateX(20px) translateY(80px) rotateY(5deg);
   z-index: 1;
 }
