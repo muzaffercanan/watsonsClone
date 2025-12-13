@@ -5,6 +5,20 @@ const { cart, subtotal, shipping, total, updateQuantity } = useCart()
 
 const discountCode = ref('')
 
+const discountValid = computed(() => {
+  return (discountCode.value || '').trim().toLowerCase() === 'thediscount'
+})
+
+const discountRate = computed(() => discountValid.value ? 0.20 : 0)
+
+const discountAmount = computed(() => {
+  return +(subtotal.value * discountRate.value)
+})
+
+const finalTotal = computed(() => {
+  return subtotal.value - discountAmount.value + (shipping?.value || 0)
+})
+
 // Computed cart for reactivity - ensure it's always reactive
 const cartItems = computed(() => {
   const items = Array.isArray(cart.value) ? cart.value : []
@@ -53,14 +67,16 @@ watch(cart, (newCart) => {
       </div>
 
       <!-- Discount Code -->
-      <div class="discount-section">
-        <input 
-          v-model="discountCode"
-          type="text" 
-          placeholder="Discount code"
-          class="discount-input"
-        />
-      </div>
+        <div class="discount-section">
+          <input 
+            v-model="discountCode"
+            type="text" 
+            placeholder="Discount code"
+            class="discount-input"
+          />
+          <p v-if="discountCode && !discountValid" class="discount-help">Invalid code</p>
+          <p v-if="discountValid" class="discount-help success">20% discount applied</p>
+        </div>
 
       <!-- Totals -->
       <div class="totals">
@@ -72,9 +88,13 @@ watch(cart, (newCart) => {
           <span>Shipping</span>
           <span>{{ (shipping || 0).toFixed(2) }} TL</span>
         </div>
+        <div class="total-row" v-if="discountRate > 0 || discountCode">
+          <span>Discount <small v-if="discountRate > 0">(theDiscount applied)</small></span>
+          <span>-{{ discountAmount.toFixed(2) }} TL</span>
+        </div>
         <div class="total-row total-final">
           <span>Total</span>
-          <span>{{ total.toFixed(2) }} TL</span>
+          <span>{{ finalTotal.toFixed(2) }} TL</span>
         </div>
       </div>
     </div>
@@ -196,6 +216,16 @@ watch(cart, (newCart) => {
   border: 1px solid #ddd;
   border-radius: 4px;
   font-size: 13px;
+}
+
+.discount-help {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #c00;
+}
+
+.discount-help.success {
+  color: #0a7;
 }
 
 .totals {
